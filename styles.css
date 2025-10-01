@@ -1,0 +1,25 @@
+body {
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+
+#maincontainer {
+    display: flex;
+    flex-direction: row;
+    border-color: black;
+    border-radius: 1px;
+    justify-content: center;
+    width: 80%;
+
+}
+
+#gridcontainer {
+    display: flex;
+    flex-direction: column;
+    border-color: black;
+    border-radius: 1px;
+    width: 600px;
+    height: 600px;
+}
