@@ -2,13 +2,15 @@
 
 //const gridCount = prompt ("How many grids?");
 
-addGrids(64);
+const gridContainer = document.getElementById("gridcontainer");
+addGrids(16);
+
 
 function addGrids (n){
-    const gridContainer = document.getElementById("gridcontainer");
+    
     const parentWidth = gridContainer.clientWidth;
     divSize = parentWidth / n;
-    console.log (divSize);
+
     for (i = 0; i < n; i++){
         let divRow = document.createElement("div");
         divRow.style.display = "flex";
@@ -18,6 +20,7 @@ function addGrids (n){
         divRow.style.border = '1px solid #000000';
         divRow.style.width = parentWidth;
         gridContainer.appendChild(divRow);
+
         for (j = 0; j < n; j++){
             let newDiv = document.createElement("div");
             newDiv.style.backgroundColor = "lightblue";
@@ -33,3 +36,21 @@ function addGrids (n){
     }
 
 }
+
+// Get a reference to the button element
+const changeGridSizeButton = document.getElementById('changeGridSize');
+// Get a reference to the paragraph element for output
+const currentGridSize = document.getElementById('gridSize');
+
+// Attach an event listener to the button
+changeGridSizeButton.addEventListener('click', function() {
+    // Display a prompt dialog and store the user's input
+    const userInput = prompt('Please enter Grid Size', '16');
+
+    // Check if the user entered something or clicked Cancel
+    if (userInput !== null && userInput !== '' && userInput < 100) {
+        currentGridSize.textContent = `GridSize: ${userInput}`;
+        gridContainer.replaceChildren();
+        addGrids(userInput);
+    }
+});
